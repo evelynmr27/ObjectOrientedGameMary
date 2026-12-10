@@ -2,6 +2,7 @@ class Obstacle {
   PVector position;
   PVector velocity;
   int type;
+  boolean passed = false;
   
   //construct
   Obstacle(){

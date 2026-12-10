@@ -4,6 +4,12 @@ ArrayList<Obstacle> obstacles;
 int lastObstacle = 0;
 int obstacleInterval = 1800;
 
+//player score
+int score= 0;
+//Game state 
+//0 = playing, 1= lost, 2= won
+int gameState=0; 
+
 //Background and movement
 float mountainX = 0;
 float backTreeX = 0;
@@ -50,13 +56,53 @@ for(int i = obstacles.size()-1; i >=0; i--) {
   
   //stop the game if the cat hits the object
   if(obstacle.collision(cat)){
-    noLoop();
+   gameState=1;
+   break;
   }
-  
+  //add one point when passing an obstacle
+  if(obstacle.position.x+28 < cat.position.x -20 && obstacle.passed == false){
+    score = score +1;
+    obstacle.passed = true;
+  }
   //remove obstacle outise screan
   if(obstacle.position.x < -50){
     obstacles.remove(i);
   }
+}
+
+//Win the game when reaching 20 points
+if(score >=20 && gameState==0){
+  gameState=2;
+}
+
+//display score
+fill(255,240,210);
+textSize(18);
+text("SCORE: " + score + "/20",15,30);
+
+//display final result
+if(gameState !=0){
+  noStroke();
+  fill(0,0,0,180);
+  rect(0,0,400,400);
+  
+  String message = "";
+  if(gameState ==1){
+    message = "GAME OVER\nLeft click to restart";
+    drawRestartIcon();
+  }
+  if (gameState == 2){
+    message = "YOU WIN!\nLeft click to restart";
+    drawTrophy();
+  }
+  fill(255,240,210);
+  textSize(22);
+  textAlign(CENTER, CENTER);
+  text(message,200,120);
+  textAlign(LEFT,BASELINE);
+  
+  noLoop();
+  
 }
 }
 //BACKGROUND MOVEMENT
@@ -333,3 +379,84 @@ void keyPressed(){
     cat.jump();
   }
 }
+  void drawRestartIcon(){
+    //purple glow 
+    noStroke();
+    fill(190,150,240,25);
+    ellipse(200,250,120,120);
+    
+    fill(190,140,240,45);
+    ellipse(200,250,100,100);
+    
+    
+    //arrow to restart 
+    noFill();
+    stroke(213,180,239);
+    strokeWeight(7);
+    arc(200,250,65,65,0,PI+HALF_PI);
+    
+    //Arrow head
+    noStroke();
+    fill(213,180,239);
+    triangle(188,205,188,230,215,218);
+    
+  }
+
+//throphy
+void drawTrophy(){
+  //glow
+  noStroke();
+  fill(255,210,80,20);
+  ellipse(200,250,180,180);
+  
+  fill(255,210,80,35);
+  ellipse(200,250,140,140);
+  
+  //handles
+  noFill();
+  stroke(230,175,65);
+  strokeWeight(7);
+  ellipse(160,225,40,45);
+  ellipse(240,225,40,45);
+  
+  //trophy cup
+  noStroke();
+  fill(245,195,90);
+  rect(160,195,80,40);
+  ellipse(200,235,80,55);
+  
+  //golden reflection 
+  fill(255,230,160);
+  rect(170,200,10,35);
+  ellipse(180,240,12,20);
+  
+  //trophy stand
+  fill(220,160,60);
+  rect(192,255,16,35);
+  
+  //troby base
+  fill(245,195,90);
+  rect(175, 285,50,10); 
+  
+  fill(180,120,50);
+  rect(165,295,70,12);
+  
+  //magical sparkles 
+  stroke(255,235,160);
+  strokeWeight(2);
+  
+  line(135,190,135,210);
+  line(125,200,145,200);
+  
+  line(270,210,270,230);
+  line(260, 220, 280,220);
+  
+  line(255,275,255,289);
+  line(248,282,262,282);
+  
+  noStroke();
+
+}
+
+  
+  
