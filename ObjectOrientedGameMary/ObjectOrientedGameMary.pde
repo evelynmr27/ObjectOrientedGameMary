@@ -375,7 +375,7 @@ void drawFirefly(float x, float y, float offset){
 
 //make cat jumo
 void keyPressed(){
-  if(key == ' '){
+  if(key == ' ' && gameState ==0){
     cat.jump();
   }
 }
@@ -457,6 +457,34 @@ void drawTrophy(){
   noStroke();
 
 }
-
+ //restartr the game with left click
+ void mousePressed(){
+   if(gameState != 0 && mouseButton == LEFT){
+    
+     //reset and cat obstacles
+     
+    cat = new Cat();
+    obstacles.clear();
+    
+    //reset score and game state
+    score = 0;
+    gameState=0;
+    
+    //reset obstacle timer
+    lastObstacle = millis();
+    obstacleInterval = 1800;
+    
+    //reset background positions
+    mountainX = 0;
+    backTreeX = 0;
+    middleTreeX = 0;
+    frontTreeX = 0;
+    bushX = 0; 
+    groundX = 0;
+    
+    //Resume tthe game
+    loop();
+   }
+ }
   
   
