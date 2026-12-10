@@ -2,6 +2,7 @@ class Obstacle {
   PVector position;
   PVector velocity;
   int type;
+  boolean passed = false;
   
   //construct
   Obstacle(){
@@ -74,5 +75,20 @@ position.add(velocity);
      ellipse(x-25,y-61,10,18);
      ellipse(x+20,y-70,20,12);
    }
+ }
+ //check collision between cat and obstacle
+ boolean collision(Cat cat){
+   float obstacleWidth = 23;
+   float obstacleHeight = 37;
+   
+   //tree stump size
+   if (type == 1){
+     obstacleWidth = 28;
+     obstacleHeight = 85;
+   }
+   if (cat.position.x+30> position.x - obstacleWidth && cat.position.x -20 < position.x + obstacleWidth && cat.position.y > position.y - obstacleHeight && cat.position.y - 45 < position.y){
+     return true;
+   }
+   return false;
  }
 }
