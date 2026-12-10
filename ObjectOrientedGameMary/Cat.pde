@@ -4,7 +4,7 @@ class Cat {
   PVector acceleration;
   
   boolean onGround;
-
+int jumps;
   
   //construct.
   Cat(){
@@ -13,6 +13,7 @@ class Cat {
     acceleration  = new PVector(0,0.5);
     
     onGround = true;
+    jumps=0;
   }
   
   //cat move
@@ -26,14 +27,16 @@ class Cat {
       velocity.y =0;
       
       onGround = true;
+      jumps=0;
     }
   }
-   //make the cat jump when it is on the ground
-   void jump() {
-     if (onGround == true){
-       velocity.y =-10;
+   //allow cat jump twice 
+   void jump(){
+     if(jumps < 2){
+       velocity.y = -10;
        onGround = false;
-     } 
+       jumps = jumps +1;
+     }
    }
    
    //cat draw

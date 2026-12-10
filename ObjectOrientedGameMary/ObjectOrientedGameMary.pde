@@ -1,5 +1,9 @@
 Cat cat;
 
+ArrayList<Obstacle> obstacles;
+int lastObstacle = 0;
+int obstacleInterval = 1800;
+
 //Background and movement
 float mountainX = 0;
 float backTreeX = 0;
@@ -13,6 +17,7 @@ void setup() {
   noStroke();
   
   cat = new Cat();
+  obstacles = new ArrayList<Obstacle>();
 }
 
 void draw() {
@@ -28,8 +33,27 @@ moveBackground();
 //update and display cat
 cat.update();
 cat.display();
-}
 
+//create obstacles random
+if(millis() - lastObstacle >= obstacleInterval){
+  obstacles.add(new Obstacle());
+  
+  lastObstacle=millis();
+  obstacleInterval = int (random(1600,3000));
+}
+//update and display obstacle
+for(int i = obstacles.size()-1; i >=0; i--) {
+  Obstacle obstacle = obstacles.get(i);
+  
+  obstacle.update();
+  obstacle.display();
+  
+  //remove obstacle outise screan
+  if(obstacle.position.x < -50){
+    obstacles.remove(i);
+  }
+}
+}
 //BACKGROUND MOVEMENT
 
 void moveBackground(){
