@@ -1,3 +1,5 @@
+Cat cat;
+
 //Background and movement
 float mountainX = 0;
 float backTreeX = 0;
@@ -9,6 +11,8 @@ float groundX =0;
 void setup() {
   size(400,400);
   noStroke();
+  
+  cat = new Cat();
 }
 
 void draw() {
@@ -19,6 +23,11 @@ drawGround();
 drawPlants();
 
 moveBackground();
+
+
+//update and display cat
+cat.update();
+cat.display();
 }
 
 //BACKGROUND MOVEMENT
@@ -287,4 +296,11 @@ void drawFirefly(float x, float y, float offset){
   //center firefflu
   fill(255,245,190, brightness);
   ellipse(x,y,4,4);
+}
+
+//make cat jumo
+void keyPressed(){
+  if(key == ' '){
+    cat.jump();
+  }
 }
