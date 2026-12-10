@@ -48,6 +48,11 @@ for(int i = obstacles.size()-1; i >=0; i--) {
   obstacle.update();
   obstacle.display();
   
+  //stop the game if the cat hits the object
+  if(obstacle.collision(cat)){
+    noLoop();
+  }
+  
   //remove obstacle outise screan
   if(obstacle.position.x < -50){
     obstacles.remove(i);
